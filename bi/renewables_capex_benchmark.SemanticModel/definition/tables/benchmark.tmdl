@@ -1,0 +1,81 @@
+/// Benchmark per technology and year (mart_capex_benchmark).
+table benchmark
+	lineageTag: 3891f8bb-c87f-42ea-b2f5-6db02080ed16
+
+	column benchmark_key
+		dataType: string
+		lineageTag: eb2897f8-8c73-4288-93aa-5707d58e66c5
+		summarizeBy: none
+		sourceColumn: benchmark_key
+
+	column technology
+		dataType: string
+		lineageTag: a7f4c1f2-544e-4f08-b121-8a42362f370f
+		summarizeBy: none
+		sourceColumn: technology
+
+	column cost_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 057dba34-60ff-4f2a-a771-dfd662baa160
+		summarizeBy: none
+		sourceColumn: cost_year
+
+	column median_eur_per_mw_real
+		dataType: double
+		formatString: #,0
+		lineageTag: 06e25fa6-be46-4091-8cb7-ec8896921f41
+		summarizeBy: none
+		sourceColumn: median_eur_per_mw_real
+
+	column p25_eur_per_mw_real
+		dataType: double
+		formatString: #,0
+		lineageTag: 06be4872-4792-4bba-8ba9-bb3f04682339
+		summarizeBy: none
+		sourceColumn: p25_eur_per_mw_real
+
+	column p75_eur_per_mw_real
+		dataType: double
+		formatString: #,0
+		lineageTag: 8517528d-2499-4e92-8fa5-c8712638b1fe
+		summarizeBy: none
+		sourceColumn: p75_eur_per_mw_real
+
+	column median_eur_per_mw_nominal
+		dataType: double
+		formatString: #,0
+		lineageTag: 66b7fb11-ce4c-4772-9c83-a580d7769ae4
+		summarizeBy: none
+		sourceColumn: median_eur_per_mw_nominal
+
+	column n_points
+		dataType: int64
+		formatString: 0
+		lineageTag: 819a7f86-bd94-40c8-8e7b-785addd54745
+		summarizeBy: none
+		sourceColumn: n_points
+
+	column n_sources
+		dataType: int64
+		formatString: 0
+		lineageTag: cdf6160a-f90e-4f95-b27f-9644ee6011ae
+		summarizeBy: none
+		sourceColumn: n_sources
+
+	column sources
+		dataType: string
+		lineageTag: 476182a6-dbf4-486c-bd21-59bf4854ddb1
+		summarizeBy: none
+		sourceColumn: sources
+
+	partition benchmark = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\mart_capex_benchmark.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"benchmark_key", type text}, {"technology", type text}, {"cost_year", Int64.Type}, {"median_eur_per_mw_real", type number}, {"p25_eur_per_mw_real", type number}, {"p75_eur_per_mw_real", type number}, {"median_eur_per_mw_nominal", type number}, {"n_points", Int64.Type}, {"n_sources", Int64.Type}, {"sources", type text}}, "en-US"),
+					Result = Typed
+				in
+					Result

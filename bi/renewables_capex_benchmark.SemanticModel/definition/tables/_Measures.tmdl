@@ -1,0 +1,46 @@
+/// Home table for all DAX measures.
+table _Measures
+	lineageTag: 1fbb2d2b-ecef-48dc-82b8-7c938ae80723
+
+	measure 'Quotes checked' = COUNTROWS(quotes)
+		formatString: #,0
+		lineageTag: 0d441b9e-3903-4ec9-84fa-62dc11b3485b
+
+	measure 'Share flagged' = DIVIDE(CALCULATE(COUNTROWS(quotes), quotes[is_flagged] = TRUE()), COUNTROWS(quotes))
+		formatString: 0.0%
+		lineageTag: a380059d-e1c4-4d59-8fdf-5fc3fd8fa56c
+
+	measure 'Median gap' = DIVIDE(MEDIAN(quotes[gap_pct]), 100)
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: b17b6ae8-1728-4ed5-9bd9-c50673c2b6de
+
+	measure 'Benchmark median EUR per MW' = MEDIAN(quotes[benchmark_median_eur_per_mw])
+		formatString: #,0
+		lineageTag: ebe95f98-bf53-40d9-b38b-5d428712f433
+
+	measure 'Avg block gap flagged' = DIVIDE(CALCULATE(AVERAGE(block_gaps[gap_pct_of_benchmark]), block_gaps[is_flagged] = TRUE()), 100)
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 49c98721-7f66-48dd-ab9e-e90ed23ff617
+
+	measure 'Benchmark real EUR per MW' = AVERAGE(benchmark[median_eur_per_mw_real])
+		formatString: #,0
+		lineageTag: 1b0e93d0-6102-42c0-a90a-112b272f801f
+
+	measure 'Benchmark nominal EUR per MW' = AVERAGE(benchmark[median_eur_per_mw_nominal])
+		formatString: #,0
+		lineageTag: 10b61699-e89e-4ca7-9b6f-c37bcc460b9e
+
+	column Column
+		dataType: string
+		lineageTag: c507420e-960a-4c1e-a8de-843d2c1baf09
+		summarizeBy: none
+		isHidden
+		sourceColumn: Column
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [Column = text], {})
+				in
+					Source

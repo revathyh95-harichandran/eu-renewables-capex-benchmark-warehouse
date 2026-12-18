@@ -1,0 +1,19 @@
+/// Technology list for the slicer (filters quotes and benchmark).
+table technology
+	lineageTag: 81d96065-6fa0-4557-944d-f0425998d34f
+
+	column technology
+		dataType: string
+		lineageTag: 6706f690-37d3-4165-8f01-d44eb3e6dd5a
+		summarizeBy: none
+		sourceColumn: technology
+
+	partition technology = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\mart_capex_benchmark.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Result = Table.Distinct(Table.SelectColumns(Headers, {"technology"}))
+				in
+					Result

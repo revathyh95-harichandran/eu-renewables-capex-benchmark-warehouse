@@ -1,0 +1,11 @@
+relationship block_gaps_to_quotes
+	fromColumn: block_gaps.quote_id
+	toColumn: quotes.quote_id
+
+relationship quotes_to_technology
+	fromColumn: quotes.technology
+	toColumn: technology.technology
+
+relationship benchmark_to_technology
+	fromColumn: benchmark.technology
+	toColumn: technology.technology

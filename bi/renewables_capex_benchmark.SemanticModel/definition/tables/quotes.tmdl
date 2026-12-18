@@ -1,0 +1,130 @@
+/// One row per quote (mart_quote_vs_benchmark).
+table quotes
+	lineageTag: d3532d2b-7c97-4ad9-a563-3b6e80fbd3ba
+
+	column quote_id
+		dataType: string
+		lineageTag: b533b117-4881-4d0f-8933-c943f1b70e36
+		summarizeBy: none
+		sourceColumn: quote_id
+
+	column site_name
+		dataType: string
+		lineageTag: 717e49f9-1a56-49c7-8762-2a04f0d81317
+		summarizeBy: none
+		sourceColumn: site_name
+
+	column contractor
+		dataType: string
+		lineageTag: 4aadc2cc-f05a-42d8-b5fb-fd12d7a4d976
+		summarizeBy: none
+		sourceColumn: contractor
+
+	column technology_spelling
+		dataType: string
+		lineageTag: 0efa3238-0947-4ed0-bfc4-2d41cf056642
+		summarizeBy: none
+		sourceColumn: technology_spelling
+
+	column technology
+		dataType: string
+		lineageTag: 1e88ef4a-e021-45a4-8c9d-c8b8cf5ddd86
+		summarizeBy: none
+		sourceColumn: technology
+
+	column quote_date
+		dataType: dateTime
+		formatString: dd.mm.yyyy
+		lineageTag: d2c99d51-7e0c-4f34-aaf5-eccf3d13eaad
+		summarizeBy: none
+		sourceColumn: quote_date
+
+	column quote_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c87b802-37c8-47fe-918a-cf4ba5ef8a00
+		summarizeBy: none
+		sourceColumn: quote_year
+
+	column capacity_mw
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 5f196e50-ca64-47f9-91c3-b1b5749cd769
+		summarizeBy: none
+		sourceColumn: capacity_mw
+
+	column price_unit
+		dataType: string
+		lineageTag: c109c352-6f14-42aa-b070-ae4ea2ddfb67
+		summarizeBy: none
+		sourceColumn: price_unit
+
+	column quote_eur_per_mw_nominal
+		dataType: double
+		formatString: #,0
+		lineageTag: 7fa4d5d3-7e8f-4e49-94be-d38ae3466933
+		summarizeBy: none
+		sourceColumn: quote_eur_per_mw_nominal
+
+	column quote_eur_per_mw_real
+		dataType: double
+		formatString: #,0
+		lineageTag: 49c3d586-01db-4025-ad14-9ff86c39dec9
+		summarizeBy: none
+		sourceColumn: quote_eur_per_mw_real
+
+	column benchmark_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 6397f876-fd53-43cc-99dd-5f5da8b424e0
+		summarizeBy: none
+		sourceColumn: benchmark_year
+
+	column benchmark_median_eur_per_mw
+		dataType: double
+		formatString: #,0
+		lineageTag: e6a55aa1-96bb-4970-8c8a-960d207f48f1
+		summarizeBy: none
+		sourceColumn: benchmark_median_eur_per_mw
+
+	column gap_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: e02a5f5e-47e3-4684-851e-d8bb5a62c81a
+		summarizeBy: none
+		sourceColumn: gap_pct
+
+	column is_flagged
+		dataType: boolean
+		lineageTag: dc0e7f6b-2469-4428-987f-d603bc03028f
+		summarizeBy: none
+		sourceColumn: is_flagged
+
+	column biggest_block_above_benchmark
+		dataType: string
+		lineageTag: 5b6ae5b5-f595-432e-9f08-8032634bb627
+		summarizeBy: none
+		sourceColumn: biggest_block_above_benchmark
+
+	column is_planted_overprice
+		dataType: boolean
+		lineageTag: 5851d011-64d1-48ea-b03f-f1886fb0708e
+		summarizeBy: none
+		sourceColumn: is_planted_overprice
+
+	column flag_label
+		dataType: string
+		lineageTag: e88ab6d6-d585-48ad-a8ec-c0eda465cc64
+		summarizeBy: none
+		sourceColumn: flag_label
+
+	partition quotes = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\mart_quote_vs_benchmark.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"quote_id", type text}, {"site_name", type text}, {"contractor", type text}, {"technology_spelling", type text}, {"technology", type text}, {"quote_date", type date}, {"quote_year", Int64.Type}, {"capacity_mw", type number}, {"price_unit", type text}, {"quote_eur_per_mw_nominal", type number}, {"quote_eur_per_mw_real", type number}, {"benchmark_year", Int64.Type}, {"benchmark_median_eur_per_mw", type number}, {"gap_pct", type number}, {"is_flagged", type logical}, {"biggest_block_above_benchmark", type text}, {"is_planted_overprice", type logical}}, "en-US"),
+					Result = Table.AddColumn(Typed, "flag_label", each if [is_flagged] then "Flagged (>15 % above)" else "Within market range", type text)
+				in
+					Result

@@ -1,0 +1,59 @@
+/// One row per quote and cost block (mart_quote_block_gaps).
+table block_gaps
+	lineageTag: 509c623a-147a-412f-8491-d319e7dbfd4e
+
+	column quote_block_key
+		dataType: string
+		lineageTag: 35ede70b-025f-4f8c-a4f2-ce9f6d67eee0
+		summarizeBy: none
+		sourceColumn: quote_block_key
+
+	column quote_id
+		dataType: string
+		lineageTag: 8f496dd5-0936-4565-aa5d-ab3271e37796
+		summarizeBy: none
+		sourceColumn: quote_id
+
+	column is_flagged
+		dataType: boolean
+		lineageTag: 049f5da6-cb5f-4df9-8d42-97013b020053
+		summarizeBy: none
+		sourceColumn: is_flagged
+
+	column cost_block
+		dataType: string
+		lineageTag: cc335029-ab59-49b8-b622-c310315ac798
+		summarizeBy: none
+		sourceColumn: cost_block
+
+	column gap_eur_per_mw
+		dataType: double
+		formatString: #,0
+		lineageTag: 04731d6c-70c5-4235-9833-c80fbba809cc
+		summarizeBy: none
+		sourceColumn: gap_eur_per_mw
+
+	column gap_pct_of_benchmark
+		dataType: double
+		formatString: 0.0
+		lineageTag: 63ce4682-bdf6-4e80-80c2-5171ae6a9737
+		summarizeBy: none
+		sourceColumn: gap_pct_of_benchmark
+
+	column cost_block_label
+		dataType: string
+		lineageTag: af67da30-c6dd-4e29-b732-a48fb43e299a
+		summarizeBy: none
+		sourceColumn: cost_block_label
+
+	partition block_gaps = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\mart_quote_block_gaps.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"quote_block_key", type text}, {"quote_id", type text}, {"is_flagged", type logical}, {"cost_block", type text}, {"gap_eur_per_mw", type number}, {"gap_pct_of_benchmark", type number}}, "en-US"),
+					Labels = [modules = "Modules / turbines", inverters = "Inverters", mounting_bos = "Mounting / BOS", grid_connection = "Grid connection", epc_margin = "EPC margin"],
+					Result = Table.AddColumn(Typed, "cost_block_label", each Record.Field(Labels, [cost_block]), type text)
+				in
+					Result

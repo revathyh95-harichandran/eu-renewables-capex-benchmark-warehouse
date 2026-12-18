@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "renewables_capex_benchmark"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d8050f0f-dac4-4f32-b978-3eee095be955"
+  }
+}

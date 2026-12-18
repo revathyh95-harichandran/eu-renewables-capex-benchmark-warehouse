@@ -1,0 +1,5 @@
+/// Folder with the CSV files written by dbt (bi/data). Change it if the repo lives elsewhere.
+expression DataFolder = "C:\Users\RevathyHarichandran\Desktop\Portfolio projects\eu-renewables-capex-benchmark-warehouse\bi\data" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 4cbee5b1-a00b-48d5-9434-be74de922778
+
+	annotation PBI_ResultType = Text

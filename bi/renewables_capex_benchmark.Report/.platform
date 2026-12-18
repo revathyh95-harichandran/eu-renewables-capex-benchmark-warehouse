@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "renewables_capex_benchmark"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b8e506d2-9e65-4b01-8684-84ad836c019b"
+  }
+}
