@@ -10,7 +10,7 @@ Usage:
 """
 
 import argparse
-import subprocess
+import subprocess  # nosec B404 - runs only our own fixed commands
 import sys
 from datetime import date
 from pathlib import Path
@@ -23,7 +23,7 @@ DBT = str(Path(PYTHON).with_name("dbt"))
 def step(args, cwd=ROOT):
     """Run one command and stop the pipeline if it fails (like a fuse)."""
     print(">>", " ".join(args))
-    subprocess.run(args, cwd=cwd, check=True)
+    subprocess.run(args, cwd=cwd, check=True)  # nosec B603 - fixed argument list, no shell
 
 
 def main():

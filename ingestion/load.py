@@ -43,6 +43,11 @@ BESS_HOURS = 4
 # IRENA: read chart labels and table rows from the PDF.
 # ---------------------------------------------------------------------------
 
+def _whole(pattern, text):
+    """True when the whole text matches the pattern."""
+    return re.match(f"(?:{pattern})\\Z", text) is not None
+
+
 def _chart_labels_by_year(page):
     """Return {year: value} for a line chart whose data labels sit above years.
 
@@ -53,7 +58,7 @@ def _chart_labels_by_year(page):
     words = sorted(page.extract_words(), key=lambda w: (round(w["top"]), w["x0"]))
 
     # Find the row of year labels (2010 ... 2024) on the x axis.
-    years = [w for w in words if re.fullmatch(r"20(1\d|2[0-4])", w["text"])]
+    years = [w for w in words if _whole(r"20(1\d|2[0-4])", w["text"])]
     tops = [round(w["top"]) for w in years]
     axis_top = max(set(tops), key=tops.count)
     year_x = {
@@ -70,8 +75,8 @@ def _chart_labels_by_year(page):
         nxt = words[i + 1] if i + 1 < len(words) else None
         is_split_number = (
             nxt is not None
-            and re.fullmatch(r"\d{1,2}", w["text"])
-            and re.fullmatch(r"\d{3}", nxt["text"])
+            and _whole(r"\d{1,2}", w["text"])
+            and _whole(r"\d{3}", nxt["text"])
             and abs(nxt["top"] - w["top"]) < 2
             and nxt["x0"] - w["x1"] < 6
         )
@@ -79,7 +84,7 @@ def _chart_labels_by_year(page):
             labels.append((int(w["text"] + nxt["text"]), (w["x0"] + nxt["x1"]) / 2, w["top"]))
             i += 2
             continue
-        if re.fullmatch(r"\d{3}", w["text"]):
+        if _whole(r"\d{3}", w["text"]):
             labels.append((int(w["text"]), (w["x0"] + w["x1"]) / 2, w["top"]))
         i += 1
 

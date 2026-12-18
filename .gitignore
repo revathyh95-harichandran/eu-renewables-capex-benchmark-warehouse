@@ -49,13 +49,6 @@ logs/*.log
 # ---------------------------------------------------------------
 !.gitkeep
 
-# --- UNCOMMENT BELOW WHEN SPAWNING PUBLIC PORTFOLIO REPOS ---
-CLAUDE.md
-.claude/
-.claudeignore
-docs/project_tracker.md
-docs/study_guide.md
-# --- END PUBLIC PORTFOLIO BLOCK ---
 
 # Local interview notes (never committed)
 INTERVIEW_CHEAT_SHEET.md
