@@ -66,3 +66,4 @@ INTERVIEW_CHEAT_SHEET.md
 
 # Local warehouse folders
 data/synthetic/
+dbt_project/.user.yml

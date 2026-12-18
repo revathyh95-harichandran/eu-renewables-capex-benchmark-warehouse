@@ -192,9 +192,10 @@ def add_run_date(rows, run_date):
     return rows
 
 
-def run(run_date, quotes_only=False, warehouse=WAREHOUSE, quotes_csv=QUOTES_CSV):
+def run(run_date, quotes_only=False, warehouse=WAREHOUSE, quotes_csv=QUOTES_CSV,
+        pipeline_name="capex_benchmark"):
     pipeline = dlt.pipeline(
-        pipeline_name="capex_benchmark",
+        pipeline_name=pipeline_name,
         destination=dlt.destinations.duckdb(str(warehouse)),
         dataset_name="raw",
     )
