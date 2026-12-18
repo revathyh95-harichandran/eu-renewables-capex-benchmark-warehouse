@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Tables loaded by ingestion/load.py (dlt).
+    schema: raw
+    tables:
+      - name: irena_costs
+        description: IRENA 2024 total installed costs (2024 USD per kW), read from the PDF.
+      - name: atb_capex
+        description: NREL ATB 2024 v3 CAPEX (2022 USD per kW), Moderate scenario, Market case.
+      - name: price_index
+        description: Eurostat producer price index, Germany, capital goods (2021 = 100).
+      - name: fx_rates
+        description: Eurostat annual average exchange rate, US dollars per euro.
+      - name: quotes
+        description: Synthetic EPC quote sheet, all columns kept as text.

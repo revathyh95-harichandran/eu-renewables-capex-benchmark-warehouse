@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_quotes
+    description: Quote sheet with numbers parsed (duplicates still present).
+    columns:
+      - name: quote_id
+        data_tests: [not_null]
+      - name: price_unit
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["EUR/kW", "EUR/MW", "kEUR"]
+  - name: stg_price_index
+    columns:
+      - name: year
+        data_tests: [not_null, unique]
+  - name: stg_market_costs_irena
+    columns:
+      - name: usd_per_kw
+        data_tests: [not_null]
+  - name: stg_market_costs_atb
+    columns:
+      - name: usd_per_kw
+        data_tests: [not_null]

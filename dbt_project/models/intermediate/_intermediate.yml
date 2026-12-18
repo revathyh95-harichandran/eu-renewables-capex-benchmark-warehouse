@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_costs_real_eur
+    description: Benchmark points and quotes in real EUR per MW, names mapped, duplicates removed.
+    columns:
+      - name: record_id
+        data_tests: [not_null, unique]
+      - name: technology
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["solar_pv", "onshore_wind", "bess"]
+      - name: record_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["benchmark", "quote"]

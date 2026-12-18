@@ -1,0 +1,16 @@
+technology,cost_block,share,basis
+solar_pv,modules,0.35,assumption
+solar_pv,inverters,0.08,assumption
+solar_pv,mounting_bos,0.25,assumption
+solar_pv,grid_connection,0.12,assumption
+solar_pv,epc_margin,0.20,assumption
+onshore_wind,modules,0.70,assumption (turbine; IRENA 2024 puts turbines near 75 % of total cost)
+onshore_wind,inverters,0.05,assumption
+onshore_wind,mounting_bos,0.12,assumption
+onshore_wind,grid_connection,0.06,assumption
+onshore_wind,epc_margin,0.07,assumption
+bess,modules,0.55,assumption (battery packs)
+bess,inverters,0.12,assumption
+bess,mounting_bos,0.10,assumption
+bess,grid_connection,0.10,assumption
+bess,epc_margin,0.13,assumption

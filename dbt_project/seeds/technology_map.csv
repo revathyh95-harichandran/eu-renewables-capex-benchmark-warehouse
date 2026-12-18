@@ -1,0 +1,20 @@
+technology_raw,technology
+solar pv,solar_pv
+solar,solar_pv
+pv,solar_pv
+photovoltaik,solar_pv
+solar-pv,solar_pv
+utility pv,solar_pv
+utilitypv,solar_pv
+onshore wind,onshore_wind
+wind onshore,onshore_wind
+wind (onshore),onshore_wind
+wea,onshore_wind
+onshore_wind,onshore_wind
+landbasedwind,onshore_wind
+bess,bess
+battery storage,bess
+batteriespeicher,bess
+battery,bess
+li-ion storage,bess
+utility-scale battery storage,bess

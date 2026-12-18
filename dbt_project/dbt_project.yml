@@ -1,0 +1,36 @@
+name: capex_benchmark
+version: "1.0.0"
+config-version: 2
+profile: capex_benchmark
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # All costs are shown in euros of this year (real EUR).
+  price_year: 2024
+  # First year we compare quotes and benchmarks.
+  start_year: 2019
+  # A quote is flagged when it sits more than this % above the benchmark median.
+  flag_threshold_pct: 15
+  # Folder for the CSV files that Power BI reads.
+  export_dir: "../bi/data"
+
+models:
+  capex_benchmark:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    marts:
+      +schema: marts
+
+seeds:
+  capex_benchmark:
+    +schema: reference

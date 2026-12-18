@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: mart_capex_benchmark
+    description: Benchmark CAPEX per technology and year in real EUR per MW (price year 2024).
+    columns:
+      - name: benchmark_key
+        data_tests: [not_null, unique]
+      - name: technology
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["solar_pv", "onshore_wind", "bess"]
+      - name: median_eur_per_mw_real
+        data_tests: [not_null]
+
+  - name: mart_quote_vs_benchmark
+    description: One row per quote with the benchmark median, gap % and overpriced flag.
+    columns:
+      - name: quote_id
+        data_tests: [not_null, unique]
+      - name: technology
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["solar_pv", "onshore_wind", "bess"]
+      - name: benchmark_median_eur_per_mw
+        data_tests: [not_null]
+      - name: is_flagged
+        data_tests: [not_null]
+
+  - name: mart_quote_block_gaps
+    description: One row per quote and cost block, for the cost-driver chart.
+    columns:
+      - name: quote_block_key
+        data_tests: [not_null, unique]
+      - name: cost_block
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["modules", "inverters", "mounting_bos", "grid_connection", "epc_margin"]

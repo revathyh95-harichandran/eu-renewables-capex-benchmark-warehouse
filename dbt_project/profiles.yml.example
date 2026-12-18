@@ -1,0 +1,8 @@
+# Copy to profiles.yml (kept out of git). Local DuckDB file, no credentials.
+capex_benchmark:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/warehouse.duckdb
+      threads: 4
