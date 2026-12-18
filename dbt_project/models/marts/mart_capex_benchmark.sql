@@ -18,3 +18,4 @@ select
 from {{ ref('int_costs_real_eur') }}
 where record_type = 'benchmark'
 group by technology, cost_year
+order by technology, cost_year

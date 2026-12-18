@@ -4,9 +4,9 @@ select
     'NREL ATB' as source,
     'United States' as region,
     techdetail,
-    lower(trim(technology_raw)) as technology_raw,
     cast(cost_year as integer) as cost_year,
     cast(value_usd_per_kw as double) as usd_per_kw,
     cast(price_year as integer) as price_year,
-    cast(null as integer) as source_page
+    cast(null as integer) as source_page,
+    lower(trim(technology_raw)) as technology_raw
 from {{ source('raw', 'atb_capex') }}

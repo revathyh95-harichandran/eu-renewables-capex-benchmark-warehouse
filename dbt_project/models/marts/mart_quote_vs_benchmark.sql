@@ -10,7 +10,12 @@ with quotes as (
 
 quote_details as (
     select distinct on (quote_id)
-        quote_id, site_name, contractor, technology_spelling, price_unit, quote_date
+        quote_id,
+        site_name,
+        contractor,
+        technology_spelling,
+        price_unit,
+        quote_date
     from {{ ref('stg_quotes') }}
     order by quote_id
 ),
@@ -82,17 +87,25 @@ select
     round(m.eur_per_mw_real, 0) as quote_eur_per_mw_real,
     m.benchmark_year,
     m.benchmark_median_eur_per_mw,
-    round((m.eur_per_mw_real / m.benchmark_median_eur_per_mw - 1) * 100, 2) as gap_pct,
-    (m.eur_per_mw_real / m.benchmark_median_eur_per_mw - 1) * 100 > {{ var('flag_threshold_pct') }} as is_flagged,
-    case when bb.biggest_block_gap_eur_per_mw > 0 then bb.biggest_block else 'none' end as biggest_block_above_benchmark,
-    round(greatest(bb.biggest_block_gap_eur_per_mw, 0), 0) as biggest_block_gap_eur_per_mw,
+    round((m.eur_per_mw_real / m.benchmark_median_eur_per_mw - 1) * 100, 2)
+        as gap_pct,
+    (m.eur_per_mw_real / m.benchmark_median_eur_per_mw - 1) * 100
+    > {{ var('flag_threshold_pct') }} as is_flagged,
+    case
+        when bb.biggest_block_gap_eur_per_mw > 0 then bb.biggest_block else
+            'none'
+    end as biggest_block_above_benchmark,
+    round(greatest(bb.biggest_block_gap_eur_per_mw, 0), 0)
+        as biggest_block_gap_eur_per_mw,
     round(m.modules_eur_per_mw_real, 0) as modules_eur_per_mw_real,
     round(m.inverters_eur_per_mw_real, 0) as inverters_eur_per_mw_real,
     round(m.mounting_bos_eur_per_mw_real, 0) as mounting_bos_eur_per_mw_real,
-    round(m.grid_connection_eur_per_mw_real, 0) as grid_connection_eur_per_mw_real,
+    round(m.grid_connection_eur_per_mw_real, 0)
+        as grid_connection_eur_per_mw_real,
     round(m.epc_margin_eur_per_mw_real, 0) as epc_margin_eur_per_mw_real,
     m.is_planted_overprice,
     {{ var('flag_threshold_pct') }} as flag_threshold_pct
 from matched as m
 inner join quote_details as d on m.record_id = d.quote_id
 inner join biggest_block as bb on m.record_id = bb.quote_id
+order by m.record_id

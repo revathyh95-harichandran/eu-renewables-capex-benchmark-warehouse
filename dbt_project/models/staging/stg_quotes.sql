@@ -14,7 +14,8 @@ select
     cast(replace(trim(capacity_mw), ',', '.') as double) as capacity_mw,
     trim(price_unit) as price_unit,
     {% for col in price_columns %}
-    cast(replace(trim(price_{{ col }}), ',', '.') as double) as price_{{ col }},
+        cast(replace(trim(price_{{ col }}), ',', '.') as double)
+            as price_{{ col }},
     {% endfor %}
     trim(is_planted_overprice) = '1' as is_planted_overprice,
     run_date

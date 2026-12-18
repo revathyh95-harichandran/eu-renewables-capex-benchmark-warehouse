@@ -34,12 +34,17 @@ market_eur as (
         m.cost_year,
         -- USD/kW -> EUR/MW at the rate of the price year of the source,
         -- then index that year's euros up to price-year euros.
-        m.usd_per_kw * 1000 / fx.usd_per_eur * b.base_ppi / fx.ppi_index as eur_per_mw_real
+        m.usd_per_kw
+        * 1000
+        / fx.usd_per_eur
+        * b.base_ppi
+        / fx.ppi_index as eur_per_mw_real
     from market as m
     inner join tech_map as t on m.technology_raw = t.technology_raw
     inner join index_by_year as fx on m.price_year = fx.year
     cross join base_year as b
-    where m.cost_year between {{ var('start_year') }} and {{ var('price_year') }}
+    where
+        m.cost_year between {{ var('start_year') }} and {{ var('price_year') }}
 ),
 
 -- ATB repeats the same CAPEX for several resource classes; keep one point per value.
@@ -48,8 +53,8 @@ market_points as (
         source,
         technology,
         cost_year,
-        min(detail) as detail,
-        eur_per_mw_real
+        eur_per_mw_real,
+        min(detail) as detail
     from market_eur
     group by source, technology, cost_year, eur_per_mw_real
 ),
@@ -57,7 +62,13 @@ market_points as (
 benchmark_rows as (
     select
         'benchmark' as record_type,
-        source || ' | ' || technology || ' | ' || cast(cost_year as varchar) || ' | ' || detail as record_id,
+        source
+        || ' | '
+        || technology
+        || ' | '
+        || cast(cost_year as varchar)
+        || ' | '
+        || detail as record_id,
         source,
         technology,
         cost_year,
@@ -112,9 +123,15 @@ quote_rows as (
         price_total * to_eur_per_mw * to_real as eur_per_mw_real,
         price_modules * to_eur_per_mw * to_real as modules_eur_per_mw_real,
         price_inverters * to_eur_per_mw * to_real as inverters_eur_per_mw_real,
-        price_mounting_bos * to_eur_per_mw * to_real as mounting_bos_eur_per_mw_real,
-        price_grid_connection * to_eur_per_mw * to_real as grid_connection_eur_per_mw_real,
-        price_epc_margin * to_eur_per_mw * to_real as epc_margin_eur_per_mw_real,
+        price_mounting_bos
+        * to_eur_per_mw
+        * to_real as mounting_bos_eur_per_mw_real,
+        price_grid_connection
+        * to_eur_per_mw
+        * to_real as grid_connection_eur_per_mw_real,
+        price_epc_margin
+        * to_eur_per_mw
+        * to_real as epc_margin_eur_per_mw_real,
         is_planted_overprice
     from quotes_eur
 )
