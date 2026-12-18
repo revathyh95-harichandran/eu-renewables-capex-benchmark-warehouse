@@ -1,0 +1,11 @@
+quote_id,site_name,contractor,technology,quote_date,capacity_mw,price_unit,price_modules,price_inverters,price_mounting_bos,price_grid_connection,price_epc_margin,price_total,is_planted_overprice
+Q0001,Site 001,Contractor B,onshore_wind,2022-05-03,59.6,kEUR,77513.0,5500.5,13225.7,6617.6,8239.9,111096.6,0
+Q0002,Site 002,Contractor B,Solar-PV,2021-08-04,23.8,EUR/kW,266.38,61.11,189.47,86.64,149.73,753.33,0
+Q0003,Site 003,Contractor A,utility PV,2023-07-03,119.1,EUR/MW,374180.0,85005.0,263815.0,128522.0,229538.0,1081059.0,0
+Q0004,Site 004,Contractor G,Wind onshore,2023-12-09,"87,5",EUR/kW,"1326,25","94,3","238,49","114,4","127,64","1901,07",0
+Q0005,Site 005,Contractor E,onshore_wind,2019-07-27,"119,7",EUR/MW,"969810,0","66228,0","160899,0","80388,0","90685,0","1368010,0",0
+Q0006,Site 006,Contractor D,Wind onshore,2019-10-28,72.5,kEUR,70144.3,4687.1,11364.9,5712.5,6756.2,98665.0,0
+Q0008,Site 008,Contractor B,Photovoltaik,2023-10-05,"96,0",EUR/kW,"383,53","92,06","288,16","144,56","236,15","1144,46",0
+Q0017,Site 017,Contractor H,Onshore Wind,2024-11-26,94.4,kEUR,113523.4,42237.4,25172.7,10599.3,10808.5,202341.2,1
+Q0018,Site 018,Contractor E,Solar PV,2019-06-06,27.3,kEUR,8764.3,6601.0,6187.1,3094.5,5267.2,29914.0,1
+Q0026,Site 026,Contractor C,Batteriespeicher,2021-01-09,50.5,EUR/kW,1181.16,565.56,190.23,203.43,239.94,2380.32,1
