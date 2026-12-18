@@ -18,6 +18,7 @@ data/staging/*
 *.csv
 !bi/data/*.csv
 !data/sample/*.csv
+!dbt_project/seeds/*.csv
 *.parquet
 
 # ---------------------------------------------------------------
@@ -62,3 +63,6 @@ INTERVIEW_CHEAT_SHEET.md
 # Python packaging leftovers
 *.egg-info/
 .dlt/
+
+# Local warehouse folders
+data/synthetic/
