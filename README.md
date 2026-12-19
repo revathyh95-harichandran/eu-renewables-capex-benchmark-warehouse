@@ -66,7 +66,7 @@ Copy-Item dbt_project\profiles.yml.example dbt_project\profiles.yml
 .venv\Scripts\python scripts\run_pipeline.py --run-date 2026-12-18
 .venv\Scripts\python -m pytest -q tests
 ```
-The raw files listed in `data/SOURCES.md` must be in `data/raw/` first. Then open `bi/renewables_capex_benchmark.pbix` in Power BI Desktop and refresh.
+The raw files listed in `data/SOURCES.md` must be in `data/raw/` first. Then open `bi/renewables_capex_benchmark.pbix` in Power BI Desktop, set the `DataFolder` parameter (Transform data > Edit parameters) to the full path of `bi\data` in your copy of the repo, and refresh.
 
 ## Data sources
 - IRENA, *Renewable Power Generation Costs in 2024*: https://www.irena.org/Publications

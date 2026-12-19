@@ -32,9 +32,9 @@ table _Measures
 
 	column Column
 		dataType: string
+		isHidden
 		lineageTag: c507420e-960a-4c1e-a8de-843d2c1baf09
 		summarizeBy: none
-		isHidden
 		sourceColumn: Column
 
 	partition _Measures = m
@@ -44,3 +44,4 @@ table _Measures
 					Source = #table(type table [Column = text], {})
 				in
 					Source
+

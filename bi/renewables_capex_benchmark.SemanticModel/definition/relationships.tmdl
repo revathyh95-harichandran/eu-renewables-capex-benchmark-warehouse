@@ -9,3 +9,9 @@ relationship quotes_to_technology
 relationship benchmark_to_technology
 	fromColumn: benchmark.technology
 	toColumn: technology.technology
+
+relationship AutoDetected_9fbd43be-0473-4835-9ea8-845741b87bb7
+	isActive: false
+	fromColumn: block_gaps.technology
+	toColumn: technology.technology
+

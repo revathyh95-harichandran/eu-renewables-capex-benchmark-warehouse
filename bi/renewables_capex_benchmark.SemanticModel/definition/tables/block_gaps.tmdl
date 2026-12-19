@@ -30,21 +30,57 @@ table block_gaps
 		dataType: double
 		formatString: #,0
 		lineageTag: 04731d6c-70c5-4235-9833-c80fbba809cc
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: gap_eur_per_mw
+
+		annotation SummarizationSetBy = Automatic
 
 	column gap_pct_of_benchmark
 		dataType: double
 		formatString: 0.0
 		lineageTag: 63ce4682-bdf6-4e80-80c2-5171ae6a9737
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: gap_pct_of_benchmark
+
+		annotation SummarizationSetBy = Automatic
 
 	column cost_block_label
 		dataType: string
 		lineageTag: af67da30-c6dd-4e29-b732-a48fb43e299a
 		summarizeBy: none
 		sourceColumn: cost_block_label
+
+	column technology
+		dataType: string
+		lineageTag: 7c08fee5-4391-4132-9130-bf3340cad016
+		summarizeBy: none
+		sourceColumn: technology
+
+		annotation SummarizationSetBy = Automatic
+
+	column quote_year
+		dataType: string
+		lineageTag: e4f18804-c368-4cbe-8e24-bde28ddfea64
+		summarizeBy: none
+		sourceColumn: quote_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quote_block_eur_per_mw
+		dataType: string
+		lineageTag: f7d356ad-ae2b-4d37-a8c9-df08ff6a368d
+		summarizeBy: none
+		sourceColumn: quote_block_eur_per_mw
+
+		annotation SummarizationSetBy = Automatic
+
+	column benchmark_block_eur_per_mw
+		dataType: string
+		lineageTag: a691570c-676e-4c74-8dc1-f4b6d8addcfd
+		summarizeBy: none
+		sourceColumn: benchmark_block_eur_per_mw
+
+		annotation SummarizationSetBy = Automatic
 
 	partition block_gaps = m
 		mode: import
@@ -57,3 +93,4 @@ table block_gaps
 					Result = Table.AddColumn(Typed, "cost_block_label", each Record.Field(Labels, [cost_block]), type text)
 				in
 					Result
+

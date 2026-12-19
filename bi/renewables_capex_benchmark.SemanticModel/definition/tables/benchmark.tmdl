@@ -69,6 +69,14 @@ table benchmark
 		summarizeBy: none
 		sourceColumn: sources
 
+	column price_year
+		dataType: string
+		lineageTag: 32e673c6-3975-4370-b216-ff5ef75f2825
+		summarizeBy: none
+		sourceColumn: price_year
+
+		annotation SummarizationSetBy = Automatic
+
 	partition benchmark = m
 		mode: import
 		source =
@@ -79,3 +87,4 @@ table benchmark
 					Result = Typed
 				in
 					Result
+

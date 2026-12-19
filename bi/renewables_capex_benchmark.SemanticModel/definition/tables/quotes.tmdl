@@ -39,6 +39,8 @@ table quotes
 		summarizeBy: none
 		sourceColumn: quote_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column quote_year
 		dataType: int64
 		formatString: 0
@@ -118,6 +120,62 @@ table quotes
 		summarizeBy: none
 		sourceColumn: flag_label
 
+	column biggest_block_gap_eur_per_mw
+		dataType: string
+		lineageTag: 459be596-f27c-4452-88de-f0fa64a5ca19
+		summarizeBy: none
+		sourceColumn: biggest_block_gap_eur_per_mw
+
+		annotation SummarizationSetBy = Automatic
+
+	column modules_eur_per_mw_real
+		dataType: string
+		lineageTag: ee64dc4a-d038-46fa-ad5a-d667a33f8a8d
+		summarizeBy: none
+		sourceColumn: modules_eur_per_mw_real
+
+		annotation SummarizationSetBy = Automatic
+
+	column inverters_eur_per_mw_real
+		dataType: string
+		lineageTag: dff990e2-6d1a-4f6e-84fb-fea42e7542a3
+		summarizeBy: none
+		sourceColumn: inverters_eur_per_mw_real
+
+		annotation SummarizationSetBy = Automatic
+
+	column mounting_bos_eur_per_mw_real
+		dataType: string
+		lineageTag: 012e2697-62e2-4a8b-84e8-febc3b5bd036
+		summarizeBy: none
+		sourceColumn: mounting_bos_eur_per_mw_real
+
+		annotation SummarizationSetBy = Automatic
+
+	column grid_connection_eur_per_mw_real
+		dataType: string
+		lineageTag: 1a6e7a71-c87a-43e4-a215-6641f5396d8d
+		summarizeBy: none
+		sourceColumn: grid_connection_eur_per_mw_real
+
+		annotation SummarizationSetBy = Automatic
+
+	column epc_margin_eur_per_mw_real
+		dataType: string
+		lineageTag: a3e5ea31-1bf8-46bf-a2dc-d910f24b6414
+		summarizeBy: none
+		sourceColumn: epc_margin_eur_per_mw_real
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_threshold_pct
+		dataType: string
+		lineageTag: 2cb7b0d9-59ca-4ae1-bcd2-a3ad2f1e4d20
+		summarizeBy: none
+		sourceColumn: flag_threshold_pct
+
+		annotation SummarizationSetBy = Automatic
+
 	partition quotes = m
 		mode: import
 		source =
@@ -128,3 +186,4 @@ table quotes
 					Result = Table.AddColumn(Typed, "flag_label", each if [is_flagged] then "Flagged (>15 % above)" else "Within market range", type text)
 				in
 					Result
+

@@ -17,3 +17,4 @@ table technology
 					Result = Table.Distinct(Table.SelectColumns(Headers, {"technology"}))
 				in
 					Result
+

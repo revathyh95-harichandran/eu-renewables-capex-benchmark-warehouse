@@ -11,8 +11,11 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
+annotation PBI_QueryOrder = ["_Measures","quotes","block_gaps","benchmark","technology","DataFolder"]
+
 ref table _Measures
 ref table quotes
 ref table block_gaps
 ref table benchmark
 ref table technology
+
