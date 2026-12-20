@@ -64,8 +64,8 @@ def write_report(quotes, results, chosen):
     lines += [
         "",
         f"**Chosen threshold: {chosen} %.** It has the best balance of precision and recall "
-        f"(F1 {row.f1:.2f}): it catches {row.true_pos} of {row.true_pos + row.false_neg} planted "
-        f"quotes with {row.false_pos} false alarm(s).",
+        f"(F1 {row.f1:.2f}): it catches {int(row.true_pos)} of {int(row.true_pos + row.false_neg)} "
+        f"planted quotes with {int(row.false_pos)} false alarm(s).",
         "",
         "Caveat: planted quotes were built 15-40 % above the benchmark, so a 15 % threshold "
         "is expected to fit them well. On real quotes the threshold should be re-checked "

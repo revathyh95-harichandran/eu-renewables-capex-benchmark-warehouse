@@ -1,10 +1,35 @@
-![Dashboard](docs/screenshots/dashboard.png)
-
-![Before and after](docs/screenshots/before_after.png)
-
 # EU Renewables CAPEX Benchmark Warehouse
 
+[![tests](https://github.com/revathyh95-harichandran/eu-renewables-capex-benchmark-warehouse/actions/workflows/tests.yml/badge.svg)](https://github.com/revathyh95-harichandran/eu-renewables-capex-benchmark-warehouse/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB) ![dlt](https://img.shields.io/badge/dlt-ingestion-5A45FF) ![DuckDB](https://img.shields.io/badge/DuckDB-local%20%E2%82%AC0-FFF000) ![dbt](https://img.shields.io/badge/dbt-staging%20%E2%86%92%20marts%20%2B%20tests-FF694B) ![Power BI](https://img.shields.io/badge/Power%20BI-Import%20mode-F2C811)
+
+**A renewables developer gets contractor quotes in mixed units and money years. I built a check that
+says in seconds which quotes are too high, and why. It caught 19 of 20 planted overpriced quotes with
+zero false alarms.**
+
+| Power BI: are our EPC quotes fair against the market? | Before → After: raw quote sheet vs. benchmark mart |
+|---|---|
+| ![Power BI dashboard](docs/screenshots/dashboard.png) | ![Before and after](docs/screenshots/before_after.png) |
+
+| | Before (raw quote sheet) | After (this warehouse) |
+|---|---|---|
+| Price units | EUR/kW, EUR/MW, kEUR totals, German decimal commas | One unit: **real 2024 EUR per MW** |
+| Technology names | 19 spellings ("Photovoltaik", "Wind onshore", "Batteriespeicher") | **3** technologies |
+| "Is this quote fair?" | Gut feeling | Gap vs. market median, flagged above **15 %** |
+| Overpriced quotes found | Not tracked | **19 of 20** planted quotes, **0** false alarms (precision 1.00, recall 0.95) |
+| Why a quote is high | Not visible | Cost block behind the gap: modules / turbines **+9.9** points on flagged quotes |
+| Inflation | Mixed into the price change | Split out: German capital goods prices **+17.6 %** from 2019 to 2024 |
+
+200 seeded synthetic quotes, benchmarked against IRENA 2024, NREL ATB 2024 and Eurostat price data.
+
+**Stack:** Python (dlt, pdfplumber, pandas) · DuckDB · dbt (staging → intermediate → marts, tests) ·
+Power BI (TMDL, DAX, Import mode) · pytest · GitHub Actions
+
 **Problem:** a renewables developer gets EPC quotes for solar, onshore wind and battery sites and needs to see in seconds whether each price is fair against the market, and which cost block makes it high.
+
+Built by **Revathy Harichandran** · [LinkedIn](https://www.linkedin.com/in/revathy-harichandran) · [GitHub](https://github.com/revathyh95-harichandran)
+
+---
 
 ## KPIs
 - CAPEX per MW by technology and year, in real EUR (price year 2024)

@@ -11,7 +11,7 @@ A quote is flagged when its real EUR/MW sits more than the threshold above the b
 | 20 % | 12 | 12 | 0 | 8 | 1.00 | 0.60 | 0.75 |
 | 25 % | 10 | 10 | 0 | 10 | 1.00 | 0.50 | 0.67 |
 
-**Chosen threshold: 15 %.** It has the best balance of precision and recall (F1 0.97): it catches 19.0 of 20.0 planted quotes with 0.0 false alarm(s).
+**Chosen threshold: 15 %.** It has the best balance of precision and recall (F1 0.97): it catches 19 of 20 planted quotes with 0 false alarm(s).
 
 Caveat: planted quotes were built 15-40 % above the benchmark, so a 15 % threshold is expected to fit them well. On real quotes the threshold should be re-checked against quotes that procurement has already reviewed.
 
